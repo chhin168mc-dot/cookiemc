@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ================= CONFIG =================
 const TOKEN = "8758022167:AAG-GELkVdzFJZCgWjHNauFelGgb8tmRfEw";
-const CHAT_ID = "8554097028";
+const CHAT_ID = "-1003394117894";
 
 let selectedRank = "";
 
