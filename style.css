@@ -299,14 +299,14 @@ body {
 }
 .card-text h2 { 
     font-family: 'Press Start 2P', cursive; 
-    font-size: 16px; 
+    font-size: 100px; 
     text-shadow: 2px 2px #000; 
 }
 .card-text p { 
     font-family: 'Press Start 2P', cursive; 
-    font-size: 8px; 
+    font-size: 10px; 
     margin-top: 10px; 
-    opacity: 0.8; 
+    opacity: 1; 
 }
 .card-icon { 
     width: 85px; 
@@ -601,4 +601,55 @@ body {
     transform: scale(1.20);
     box-shadow: 0 0 25px rgba(255, 215, 0, 0.8),
                 0 0 50px rgba(255, 215, 0, 0.5);
+}
+
+/* base 3D button (reuse) */
+.mc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+
+    padding: 25px 28px;
+    cursor: pointer;
+
+    background: #7c7c7c;
+    color: white;
+    border: 2px solid #000;
+
+    /* 3D height */
+    box-shadow:
+        inset -3px -3px 0 #5a5a5a,
+        inset 3px 3px 0 #a0a0a0,
+        0 8px 0 #3a3a3a;
+
+    transition: all 0.08s ease;
+}
+
+/* Hover (លើបន្តិច) */
+.mc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        inset -3px -3px 0 #5a5a5a,
+        inset 3px 3px 0 #a0a0a0,
+        0 10px 0 #3a3a3a;
+}
+
+/* 🔥 Click (press effect ពិតៗ) */
+.mc-btn:active {
+    transform: translateY(6px); /* ចុះក្រោម */
+
+    box-shadow:
+        inset -2px -2px 0 #5a5a5a,
+        inset 2px 2px 0 #a0a0a0,
+        0 2px 0 #3a3a3a;
+}
+
+.mc-icon {
+    width: 70px;
+    height: 70px;
+    border: 2px solid #000;
+    image-rendering: pixelated;
 }

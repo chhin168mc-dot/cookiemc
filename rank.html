@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/png" href="cookiemc.jpg">
+
+<title>COOKIE-MC | Rank</title>
+
+<meta name="msapplication-navbutton-color" content="#9C002F">
+<meta name="msapplication-starturl" content="/">
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<link rel="stylesheet" href="rank.css">
+</head>
+
+<body>
+
+<div id="toast">IP COPIED!</div>
+<div class="overlay" id="overlay"></div>
+
+<!-- ================= SIDEBAR ================= -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-close" id="sidebarClose">
+        <i class="fas fa-times"></i>
+    </div>
+
+    <a href="home.html">HOME</a>
+    <a href="https://craftlist.org/nokormc">VOTE</a>
+    <a href="help.html">HELP</a>
+    <a href="ranks.html" class="rank-btn">BUY RANK</a>
+    <a href="admin.html">STAFF</a>
+    <a href="https://www.goldeniq.xyz/MinecraftApk">DOWNLOAD</a>
+</nav>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="navbar-brand">
+        <i class="fa-solid fa-house"></i> COOKIE-MC
+    </div>
+
+    <div class="mobile-toggle" id="menuOpen">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <div class="pc-menu">
+        <a href="home.html">HOME</a>
+        <a href="https://craftlist.org/nokormc">VOTE</a>
+        <a href="help.html">HELP</a>
+        <a href="ranks.html" class="rank-btn">BUY RANK</a>
+        <a href="admin.html">STAFF</a>
+        <a href="https://www.goldeniq.xyz/MinecraftApk">DOWNLOAD</a>
+    </div>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<header class="header-area">
+
+    <div class="header-content">
+
+        <div class="status-box ip-box" onclick="copyToClipboard('cookiemc.lol')">
+            <i class="fas fa-server"></i> IP » <span>COOKIEMC.LOL</span>
+        </div>
+
+        <div class="server-action-box">
+            <img src="cookiemc.jpg" class="logo-img">
+
+            <div class="ip-display mobile-only" onclick="copyToClipboard('cookiemc.lol')">
+                IP:COOKIEMC.LOL <i class="fas fa-copy"></i>
+            </div>
+
+            <div class="ip-display mobile-only" onclick="copyToClipboard('62179')">
+                PORT: 62179 <i class="fas fa-copy"></i>
+            </div>
+
+            <a href="https://t.me/nokormc" target="_blank" class="status-box telegram-box">
+                <span>JOIN</span> TELEGRAM <i class="fab fa-telegram-plane"></i>
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+<!-- ================= ONLINE STATUS ================= -->
+<div class="online-content" id="serverStatus">
+    <div class="loading-spinner">
+        <img src="mrank.jpg" class="loading-img">
+    </div>
+</div>
+
+<!-- ================= STORE ================= -->
+<main class="store-container">
+
+    <!-- 🔥 BUY RANK (FIXED) -->
+<div class="rank-card">
+
+    <h2 class="bg-vip">VIP</h2>
+
+    <p class="rank-price">$2.5</p>
+
+    <p class="rank-desc">
+        ✔ Claim Kit VIP<br>
+        ✔ រយៈពេល Claim Kit 12 ម៉ោងម្ដង<br>
+        ✔ Claim Lands បាន 6 Chunks<br>
+        ✔ Sethome បាន 4 set<br>
+        ✔ Profile [VIP]
+    </p>
+
+    <button class="buy-rank-btn" onclick="openMenu('VIP 2.5$')">
+        CLICK
+    </button>
+
+</div>
+
+
+<div class="rank-card">
+
+    <h2 class="bg-mvp">MVP</h2>
+
+    <p class="rank-price">$4.5</p>
+
+    <p class="rank-desc">
+        ✔ Claim Kti MVP<br>
+        ✔ រយៈពេល Claim Kit 12 ម៉ោងម្ដង<br>
+        ✔ Claim Lands បាន 12 Chunks<br>
+        ✔ Sethome បាន 6 set<br>
+        ✔ Profile [MVP]
+    </p>
+
+    <button class="buy-rank-btn" onclick="openMenu('MVP 4.5$')">
+        CLICK
+    </button>
+
+</div>
+
+<div class="rank-card">
+
+    <h2 class="bg-mvpp">MVP+</h2>
+
+    <p class="rank-price">$6.5</p>
+
+    <p class="rank-desc">✔ Claim Kit MVP+<br>
+        ✔ រយៈពេល Claim Kit 12 ម៉ោងម្ដង<br>
+        ✔ Claim Lands បាន 24 Chunks<br>
+        ✔ Sethome បាន 8 set<br>
+        ✔ Profile [MVP+]
+    </p>
+
+    <button class="buy-rank-btn" onclick="openMenu('MVP+ 6.5$')">
+        CLICK
+    </button>
+
+</div>
+
+<div class="rank-card">
+
+    <h2 class="bg-premium">PREMIUM</h2>
+
+    <p class="rank-price">$8.5</p>
+
+    <p class="rank-desc">✔ Claim Kit PREMIUM<br>
+        ✔ រយៈពេល Claim Kit 12 ម៉ោងម្ដង<br>
+        ✔ Claim Lands បាន 48 Chunks<br>
+        ✔ Sethome បាន 14 set<br>
+        ✔ Profile [PREMIUM]
+        
+    </p>
+
+    <button class="buy-rank-btn" onclick="openMenu('PREMIUM 8.5$')">
+        CLICK
+    </button>
+
+</div>
+
+<!-- ================= POPUP ================= -->
+<div class="tg-popup" id="tgMenu">
+
+    <div class="tg-box">
+
+        <h2 class="tg-title">ឆាតទៅ កាន់ ADMIN</h2>
+
+        <label for="username">Telegram Username</label>
+
+<div class="tg-input">
+    <span>t.me/</span>
+
+    <input 
+        type="text" 
+        id="username" 
+        placeholder="username telegram របស់អ្នក"
+        autocomplete="off"
+        spellcheck="false"
+    >
+</div>
+
+<!-- LIVE STATUS -->
+<small id="usernameStatus" style="display:block;margin-top:5px;color:#fff;"></small>
+
+        <!-- ⚡ LIVE VALIDATION MESSAGE -->
+        <small id="usernameStatus" style="color:#fff;display:block;margin-top:5px;"></small>
+
+        <!-- 🎯 ADMIN -->
+        <label>Select Admin</label>
+        <select id="admin">
+            <option value="SOPANHA1213">OWNER @SOPANHA1213</option>
+        </select>
+
+        <!-- 📌 RANK -->
+        <p id="selectedRank" class="rank-box">Rank: -</p>
+
+        <!-- ⚠ INFO -->
+        <p style="font-size:12px;color:#eee;">
+            Please enter valid Telegram username (5–32 chars)
+        </p>
+
+        <!-- BUTTONS -->
+        <button class="submit" onclick="sendToTelegram()">
+            SEND TO ADMIN
+        </button>
+
+        <button class="close" onclick="closeTelegramMenu()">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<div>
+<footer class="footer">
+
+    <div class="footer-wrap">
+
+        <div class="social-links">
+            <a href="https://discord.gg/JZvVuT4tb" class="social-box"><i class="fab fa-discord"></i></a>
+            <a href="https://t.me/cookiemcxyz" class="social-box"><i class="fab fa-telegram-plane"></i></a>
+            <a href="https://www.youtube.com/@sopanha1213" class="social-box"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.tiktok.com/@cookiemc_forever" class="social-box"><i class="fab fa-tiktok"></i></a>
+        </div>
+
+    </div>
+
+</footer>
+</div>
+
+<script src="rank.js"></script>
+
+</body>
+</html>

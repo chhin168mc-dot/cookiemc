@@ -75,3 +75,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Refresh every 1 second for instant updates when players join/leave
     setInterval(fetchServerStatus, 0);
 });
+
+function goEnchant(btn) {
+    btn.classList.add("enchant");
+
+    setTimeout(() => {
+        window.location.href = "ranks.html";
+    }, 500);
+}
