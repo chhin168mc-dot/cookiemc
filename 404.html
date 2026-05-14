@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM CRASHED - 404</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        /* ផ្ទាំង Canvas សម្រាប់ឱ្យកូដ Hacker រត់ */
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 1;
+            opacity: 0.4; /* បន្ថយភាពច្បាស់កុំឱ្យបាំងអក្សរ */
+        }
+        /* មាតិកាខាងលើ Canvas */
+        .error-box {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 2;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            width: 90%;
+            max-width: 600px;
+        }
+        .error-code {
+            font-size: 100px; font-weight: bold;
+            margin: 0; color: #ff3333;
+            text-shadow: 0 0 20px #ff3333;
+            animation: blink 0.8s infinite;
+        }
+        h1 { font-size: 22px; margin: 15px 0; text-transform: uppercase; }
+        p { color: #88ff88; font-size: 14px; margin-bottom: 30px; }
+        
+        .btn-back {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: transparent;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            text-decoration: none; font-weight: bold;
+            border-radius: 5px; text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+            transition: 0.3s;
+        }
+        .btn-back:hover {
+            background-color: #00ff00;
+            color: #000;
+            box-shadow: 0 0 20px #00ff00;
+        }
+        /* Animation ញាក់សម្រាប់កូដ 404 */
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ផ្ទាំងគំនូរកូដ Hacker -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="error-box">
+        <div class="error-code">SYSTEM_FAILURE_404</div>
+        <h1>⚠️ ព្រមាន៖ ទិន្នន័យត្រូវបានលួចចូល (BREACH DETECTED)</h1>
+        <p>រកមិនឃើញទំព័រដែលអ្នកកំពុងស្វែងរកឡើយ... កំពុងទាញយកទិន្នន័យឡើងវិញ...</p>
+        <a href="/" class="btn-back" onclick="stopAlarm()">ចាកចេញជាបន្ទាន់</a>
+    </div>
+
+    <script>
+        let audioCtx = null;
+        let oscillator = null;
+        let vibrationInterval = null;
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // កំណត់ទំហំ Canvas ឱ្យពេញអេក្រង់
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // បង្កើតអក្សរកូដ Hacker (Binary និងអក្សរពិសេស)
+        const katakana = "0101010101SYSTEMFAILURECRASHED404ERROR";
+        const alphabet = katakana.split("");
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const rainDrops = Array(Math.floor(columns)).fill(1);
+
+        // មុខងារគូរអក្សរធ្លាក់ចុះ (Matrix Rain Effect)
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0F0'; // ពណ៌បៃតង Hacker
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet[Math.floor(Math.random() * alphabet.length)];
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() * 0.975 > 0.95) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 30);
+
+        // ដំណើរការសំឡេង និងញ័រភ្លាមៗពេលទំព័រ Load
+        window.addEventListener('DOMContentLoaded', () => {
+            startAlarm();
+        });
+
+        function startAlarm() {
+            try {
+                // ១. ប្រព័ន្ធសំឡេងស៊ីរ៉ែន Hacker លឿនស្លេក
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                oscillator = audioCtx.createOscillator();
+                let gainNode = audioCtx.createGain();
+                
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); // សំឡេងស្រួចខ្លាំង
+
+                let lfo = audioCtx.createOscillator();
+                let lfoGain = audioCtx.createGain();
+                lfo.frequency.value = 6; // ល្បឿនស៊ីរ៉ែនញាក់លឿនខ្លាំង (៦ដងក្នុង១វិនាទី)
+                lfoGain.gain.value = 300;
+                
+                lfo.connect(lfoGain);
+                lfoGain.connect(oscillator.frequency);
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                lfo.start();
+                oscillator.start();
+
+                // ២. បញ្ជាឱ្យទូរស័ព្ទញ័រខ្លីៗញាប់ៗបែបម៉ាស៊ីនខូច (Android)
+                if (navigator.vibrate) {
+                    navigator.vibrate([200, 100, 200, 100, 500]); // ញ័រជាចង្វាក់ទាក់ៗ
+                    vibrationInterval = setInterval(() => {
+                        navigator.vibrate([200, 100, 200, 100, 500]);
+                    }, 1200);
+                }
+
+            } catch (e) {
+                console.log("Browser ទប់ស្កាត់ Autoplay! ត្រូវចូលតាម Link ពីទំព័រមុនទើបឮភ្លាម។");
+            }
+        }
+
+        function stopAlarm() {
+            if (oscillator) { oscillator.stop(); }
+            if (navigator.vibrate) { clearInterval(vibrationInterval); navigator.vibrate(0); }
+        }
+    </script>
+
+</body>
+</html>
