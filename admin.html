@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Admin Panel - CYBER STORE</title>
+    <link rel="icon" type="image/png" href="/logo/cyber.png">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2a5a 50%, #0d2137 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding-top: 60px;
+        }
+        .mc-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .mc-bg .block {
+            position: absolute;
+            width: 40px; height: 40px;
+            background: rgba(13, 71, 161, 0.08);
+            border: 2px solid rgba(13, 71, 161, 0.05);
+            border-radius: 4px;
+            animation: floatBlock 25s infinite linear;
+        }
+        .mc-bg .block:nth-child(1) { top:10%; left:5%; animation-delay:0s; width:50px; height:50px; }
+        .mc-bg .block:nth-child(2) { top:30%; left:15%; animation-delay:2s; width:30px; height:30px; }
+        .mc-bg .block:nth-child(3) { top:50%; left:8%; animation-delay:4s; width:60px; height:60px; }
+        .mc-bg .block:nth-child(4) { top:70%; left:20%; animation-delay:6s; width:35px; height:35px; }
+        .mc-bg .block:nth-child(5) { top:15%; right:10%; animation-delay:1s; width:45px; height:45px; }
+        .mc-bg .block:nth-child(6) { top:40%; right:5%; animation-delay:3s; width:55px; height:55px; }
+        .mc-bg .block:nth-child(7) { top:60%; right:15%; animation-delay:5s; width:40px; height:40px; }
+        .mc-bg .block:nth-child(8) { top:80%; right:8%; animation-delay:7s; width:50px; height:50px; }
+        @keyframes floatBlock {
+            0% { transform: translateY(0) rotate(0deg); opacity:0.05; }
+            50% { transform: translateY(-40px) rotate(10deg); opacity:0.12; }
+            100% { transform: translateY(0) rotate(0deg); opacity:0.05; }
+        }
+        .mc-bg .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: twinkle 4s infinite alternate;
+        }
+        .mc-bg .particle:nth-child(9) { width:3px; height:3px; top:5%; left:10%; animation-delay:0s; }
+        .mc-bg .particle:nth-child(10) { width:2px; height:2px; top:15%; left:25%; animation-delay:0.5s; }
+        .mc-bg .particle:nth-child(11) { width:4px; height:4px; top:8%; left:40%; animation-delay:1s; }
+        .mc-bg .particle:nth-child(12) { width:2px; height:2px; top:20%; left:55%; animation-delay:1.5s; }
+        @keyframes twinkle {
+            0% { opacity:0.1; transform:scale(0.8); }
+            100% { opacity:0.3; transform:scale(1.2); }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 60px;
+            background: rgba(13, 71, 161, 0.92);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 2000;
+            border-bottom: 2px solid rgba(255, 234, 0, 0.2);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        .navbar-brand {
+            font-family: 'Press Start 2P', cursive;
+            color: #FFEA00;
+            font-size: 11px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-brand i { font-size: 18px; }
+        .navbar-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .navbar-actions .admin-badge {
+            background: #FFEA00;
+            color: #0d47a1;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 7px;
+        }
+        .navbar-actions .back-btn,
+        .navbar-actions .logout-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 7px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            border: 2px solid transparent;
+        }
+        .navbar-actions .back-btn {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.2);
+            color: #fff;
+        }
+        .navbar-actions .back-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        .navbar-actions .logout-btn {
+            background: rgba(255,0,0,0.15);
+            border-color: rgba(255,0,0,0.2);
+            color: #ff6b6b;
+        }
+        .navbar-actions .logout-btn:hover {
+            background: rgba(255,0,0,0.25);
+            transform: translateY(-2px);
+        }
+
+        .login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 60px);
+            padding: 20px;
+        }
+        .login-screen.hidden { display: none; }
+        .login-card {
+            max-width: 420px;
+            width: 100%;
+            background: rgba(13, 71, 161, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .login-card .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-card .logo i {
+            font-size: 50px;
+            color: #FFEA00;
+        }
+        .login-card .logo h1 {
+            font-size: 16px;
+            color: #FFEA00;
+            margin-top: 10px;
+        }
+        .login-card .logo p {
+            font-size: 8px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 5px;
+        }
+        .login-card .admin-info {
+            background: rgba(255,234,0,0.08);
+            border: 1px solid rgba(255,234,0,0.15);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .login-card .admin-info span {
+            font-size: 7px;
+            color: rgba(255,255,255,0.5);
+        }
+        .login-card .admin-info .highlight {
+            color: #FFEA00;
+            font-size: 8px;
+        }
+        .login-card label {
+            display: block;
+            font-size: 8px;
+            margin-bottom: 5px;
+            color: rgba(255,255,255,0.6);
+        }
+        .login-card input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 11px;
+            font-family: 'Press Start 2P', cursive;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+        .login-card input:focus {
+            outline: none;
+            border-color: #FFEA00;
+            box-shadow: 0 0 20px rgba(255,234,0,0.05);
+        }
+        .login-card input::placeholder {
+            color: rgba(255,255,255,0.2);
+            font-size: 8px;
+        }
+        .login-card .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #FFEA00, #FFD700);
+            color: #0d47a1;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .login-card .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,234,0,0.2);
+        }
+        .login-card .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .login-card .login-error {
+            margin-top: 12px;
+            font-size: 8px;
+            color: #ff6b6b;
+            text-align: center;
+            min-height: 20px;
+        }
+        .login-card .login-error.success {
+            color: #51cf66;
+        }
+
+        .admin-panel {
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .admin-panel.hidden { display: none; }
+
+        .admin-header {
+            background: rgba(13, 71, 161, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255,255,255,0.05);
+        }
+        .admin-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .admin-header h1 {
+            font-size: 16px;
+            color: #FFEA00;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .admin-header h1 i { font-size: 22px; }
+        .admin-header p {
+            font-size: 8px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 5px;
+        }
+        .admin-stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .admin-stats .stat {
+            background: rgba(255,255,255,0.05);
+            padding: 8px 16px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            min-width: 70px;
+            backdrop-filter: blur(5px);
+        }
+        .admin-stats .stat .number {
+            font-size: 18px;
+            color: #FFEA00;
+        }
+        .admin-stats .stat .label {
+            font-size: 6px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 3px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .admin-tabs .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.5);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid transparent;
+            white-space: nowrap;
+            backdrop-filter: blur(5px);
+        }
+        .admin-tabs .tab-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        .admin-tabs .tab-btn.active {
+            background: rgba(255,234,0,0.12);
+            border-color: #FFEA00;
+            color: #FFEA00;
+        }
+        .admin-tabs .tab-btn i { margin-right: 6px; }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 1024px) {
+            .admin-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-card {
+            background: rgba(13, 71, 161, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .form-card h2 {
+            font-size: 13px;
+            color: #FFEA00;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-card h2 i { font-size: 16px; }
+        .form-card label {
+            display: block;
+            font-size: 7px;
+            margin-bottom: 4px;
+            color: rgba(255,255,255,0.5);
+        }
+        .form-card input,
+        .form-card select,
+        .form-card textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-size: 9px;
+            font-family: 'Press Start 2P', cursive;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+        .form-card textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+        .form-card input:focus,
+        .form-card select:focus,
+        .form-card textarea:focus {
+            outline: none;
+            border-color: #FFEA00;
+            box-shadow: 0 0 20px rgba(255,234,0,0.05);
+        }
+        .form-card input::placeholder,
+        .form-card textarea::placeholder {
+            color: rgba(255,255,255,0.25);
+            font-size: 7px;
+        }
+
+        .image-upload-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .image-upload-container .image-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.2);
+            border: 2px dashed rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .image-upload-container .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .image-upload-container .image-preview .placeholder {
+            font-size: 24px;
+            color: rgba(255,255,255,0.2);
+        }
+        .image-upload-btn {
+            padding: 8px 16px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 7px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .image-upload-btn:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+        .image-upload-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .image-upload-btn .upload-spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            border-top-color: #FFEA00;
+            animation: spin 0.8s ease-in-out infinite;
+        }
+
+        .form-card .submit-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #FFEA00, #FFD700);
+            color: #0d47a1;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .form-card .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,234,0,0.2);
+        }
+        .form-card .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .form-card .cancel-btn {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            background: transparent;
+            color: rgba(255,255,255,0.4);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 7px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 6px;
+            display: none;
+        }
+        .form-card .cancel-btn:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        .form-card .form-msg {
+            margin-top: 10px;
+            font-size: 7px;
+            min-height: 18px;
+        }
+        .form-card .form-msg.error { color: #ff6b6b; }
+        .form-card .form-msg.success { color: #51cf66; }
+
+        .list-card {
+            background: rgba(13, 71, 161, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .list-card h2 {
+            font-size: 13px;
+            color: #FFEA00;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .list-card h2 span {
+            font-size: 7px;
+            color: rgba(255,255,255,0.3);
+        }
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0,0,0,0.15);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: 0.3s;
+        }
+        .list-item:hover {
+            background: rgba(0,0,0,0.2);
+            transform: translateX(3px);
+        }
+        .list-item img {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #1a1a3e;
+        }
+        .list-item .info { flex: 1; }
+        .list-item .info h3 {
+            font-size: 9px;
+            color: #fff;
+        }
+        .list-item .info p {
+            font-size: 7px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 2px;
+        }
+        .list-item .info .price { color: #FFEA00; }
+        .list-item .actions {
+            display: flex;
+            gap: 6px;
+        }
+        .list-item .actions button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .list-item .actions .edit-btn {
+            background: rgba(66,165,245,0.2);
+            color: #42a5f5;
+            border: 1px solid rgba(66,165,245,0.1);
+        }
+        .list-item .actions .edit-btn:hover {
+            background: rgba(66,165,245,0.3);
+            transform: translateY(-2px);
+        }
+        .list-item .actions .delete-btn {
+            background: rgba(255,0,0,0.15);
+            color: #ff6b6b;
+            border: 1px solid rgba(255,0,0,0.1);
+        }
+        .list-item .actions .delete-btn:hover {
+            background: rgba(255,0,0,0.25);
+            transform: translateY(-2px);
+        }
+        .list-empty {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(255,255,255,0.2);
+            font-size: 8px;
+        }
+        .list-empty i {
+            font-size: 28px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        .player-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7px;
+        }
+        .player-table th {
+            text-align: left;
+            padding: 8px 10px;
+            color: rgba(255,255,255,0.3);
+            border-bottom: 2px solid rgba(255,255,255,0.05);
+        }
+        .player-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            color: rgba(255,255,255,0.7);
+        }
+        .player-table tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+        .status-online { color: #51cf66; }
+        .status-offline { color: #ff6b6b; }
+        .status-google { color: #42a5f5; }
+        .status-email { color: #FFEA00; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 7px;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+        }
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .toast.success {
+            background: rgba(13, 71, 161, 0.9);
+            color: #fff;
+            border: 1px solid rgba(255,234,0,0.15);
+        }
+        .toast.error {
+            background: rgba(255,107,107,0.9);
+            color: #fff;
+        }
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            border-top-color: #FFEA00;
+            animation: spin 0.8s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* SMTP Settings specific styles */
+        .smtp-status-configured {
+            color: #51cf66;
+        }
+        .smtp-status-missing {
+            color: #ff6b6b;
+        }
+        .smtp-status-info {
+            color: #42a5f5;
+        }
+
+        @media (max-width: 768px) {
+            .admin-stats .stat { min-width: 50px; padding: 4px 10px; }
+            .admin-stats .stat .number { font-size: 14px; }
+            .admin-grid { grid-template-columns: 1fr; }
+            .form-card { padding: 16px; }
+            .list-card { padding: 16px; }
+            .admin-tabs .tab-btn { font-size: 6px; padding: 6px 12px; }
+            .navbar-brand { font-size: 9px; }
+            .navbar-actions .admin-badge { display: none; }
+            .navbar-actions .back-btn span { display: none; }
+            .navbar-actions .logout-btn span { display: none; }
+            .login-card { padding: 25px; }
+            .player-table { font-size: 6px; }
+            .player-table th, .player-table td { padding: 4px 6px; }
+        }
+        @media (max-width: 480px) {
+            .navbar { padding: 0 12px; height: 50px; }
+            .navbar-brand { font-size: 7px; }
+            .navbar-brand i { font-size: 14px; }
+            .navbar-actions .logout-btn,
+            .navbar-actions .back-btn { font-size: 6px; padding: 4px 10px; }
+            .admin-panel { padding: 12px; }
+            .admin-header { padding: 15px; }
+            .admin-header h1 { font-size: 11px; }
+            .admin-header h1 i { font-size: 16px; }
+            .admin-stats { gap: 8px; }
+            .admin-stats .stat { min-width: 45px; padding: 4px 6px; }
+            .admin-stats .stat .number { font-size: 12px; }
+            .admin-stats .stat .label { font-size: 4px; }
+            .form-card { padding: 12px; }
+            .form-card h2 { font-size: 10px; }
+            .form-card input { font-size: 7px; padding: 6px 10px; }
+            .list-card { padding: 12px; }
+            .list-card h2 { font-size: 10px; }
+            .list-item { padding: 6px 8px; }
+            .list-item .info h3 { font-size: 7px; }
+            .login-card { padding: 20px; }
+            .login-card .logo i { font-size: 35px; }
+            .login-card .logo h1 { font-size: 12px; }
+            .player-table { font-size: 5px; }
+            .player-table th, .player-table td { padding: 3px 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mc-bg">
+        <div class="block"></div><div class="block"></div><div class="block"></div>
+        <div class="block"></div><div class="block"></div><div class="block"></div>
+        <div class="block"></div><div class="block"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <nav class="navbar">
+        <a href="/" class="navbar-brand"><i class="fas fa-cube"></i> CYBER STORE</a>
+        <div class="navbar-actions">
+            <span class="admin-badge"><i class="fas fa-crown"></i> ADMIN</span>
+            <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i> <span>BACK</span></a>
+            <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span>LOGOUT</span></button>
+        </div>
+    </nav>
+
+    <!-- ===== LOGIN SCREEN ===== -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <h1>ADMIN LOGIN</h1>
+                <p>Secure access only</p>
+            </div>
+            <div class="admin-info">
+                <span>🔐 Use <span class="highlight">Admin Account</span> to login</span>
+            </div>
+            <form id="loginForm" autocomplete="on">
+                <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="loginEmail" placeholder="admin@cyberstore.com" autocomplete="email" required>
+                <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> LOGIN
+                </button>
+            </form>
+            <p class="login-error" id="loginMsg"></p>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN PANEL ===== -->
+    <div class="admin-panel hidden" id="adminPanel">
+
+        <div class="admin-header">
+            <div class="admin-header-content">
+                <div>
+                    <h1><i class="fas fa-crown"></i> ADMIN PANEL</h1>
+                    <p>Manage your store (Server API - JSON File)</p>
+                </div>
+                <div class="admin-stats" id="adminStats">
+                    <div class="stat"><div class="number" id="totalProducts">0</div><div class="label">PRODUCTS</div></div>
+                    <div class="stat"><div class="number" id="totalCapes">0</div><div class="label">CAPES</div></div>
+                    <div class="stat"><div class="number" id="totalOrders">0</div><div class="label">ORDERS</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-tabs" id="adminTabs">
+            <button class="tab-btn active" data-tab="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</button>
+            <button class="tab-btn" data-tab="products"><i class="fas fa-box"></i> Products</button>
+            <button class="tab-btn" data-tab="capes"><i class="fas fa-tshirt"></i> Capes</button>
+            <button class="tab-btn" data-tab="orders"><i class="fas fa-receipt"></i> Orders</button>
+            <button class="tab-btn" data-tab="settings"><i class="fas fa-cog"></i> Settings</button>
+        </div>
+
+        <!-- TAB: DASHBOARD -->
+        <div class="tab-content active" id="tabDashboard">
+            <div class="admin-grid">
+                <div class="list-card">
+                    <h2><i class="fas fa-chart-line"></i> Quick Stats</h2>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                        <div style="background:rgba(0,0,0,0.15);padding:15px;border-radius:12px;text-align:center;">
+                            <div style="font-size:24px;color:#FFEA00;" id="dashProducts">0</div>
+                            <div style="font-size:7px;color:rgba(255,255,255,0.3);">Total Products</div>
+                        </div>
+                        <div style="background:rgba(0,0,0,0.15);padding:15px;border-radius:12px;text-align:center;">
+                            <div style="font-size:24px;color:#FFEA00;" id="dashCapes">0</div>
+                            <div style="font-size:7px;color:rgba(255,255,255,0.3);">Total Capes</div>
+                        </div>
+                        <div style="background:rgba(0,0,0,0.15);padding:15px;border-radius:12px;text-align:center;">
+                            <div style="font-size:24px;color:#FFEA00;" id="dashOrders">0</div>
+                            <div style="font-size:7px;color:rgba(255,255,255,0.3);">Total Orders</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-card">
+                    <h2><i class="fas fa-info-circle"></i> Database Info</h2>
+                    <div style="padding:15px;background:rgba(0,0,0,0.15);border-radius:12px;">
+                        <p style="font-size:8px;color:rgba(255,255,255,0.5);">Data stored on server: <span style="color:#FFEA00;">dataSave/adminData.json</span></p>
+                        <p style="font-size:7px;color:rgba(255,255,255,0.3);margin-top:8px;">
+                            <i class="fas fa-database"></i> 
+                            <span id="dbStatus">Connected to Server API</span>
+                        </p>
+                        <button onclick="refreshData()" class="btn-3d" style="margin-top:10px;font-size:7px;padding:6px 12px;">
+                            <i class="fas fa-sync"></i> REFRESH DATA
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: PRODUCTS -->
+        <div class="tab-content" id="tabProducts">
+            <div class="admin-grid">
+                <div class="form-card">
+                    <h2 id="productFormTitle"><i class="fas fa-plus-circle"></i> ADD PRODUCT</h2>
+                    <form id="productForm">
+                        <label>Name</label>
+                        <input type="text" id="productName" placeholder="e.g. VIP Account" required>
+                        <label>Price (USD)</label>
+                        <input type="number" id="productPrice" placeholder="5.00" step="0.01" min="0" required>
+                        <label>Image URL</label>
+                        <input type="text" id="productImage" placeholder="https://example.com/image.png">
+                        <div class="image-upload-container">
+                            <div class="image-preview" id="productImagePreview">
+                                <span class="placeholder"><i class="fas fa-image"></i></span>
+                            </div>
+                            <div>
+                                <button type="button" class="image-upload-btn" id="productUploadBtn">
+                                    <i class="fas fa-upload"></i> UPLOAD
+                                </button>
+                                <input type="file" id="productImageInput" accept="image/*" style="display:none;">
+                                <div style="font-size:6px;color:rgba(255,255,255,0.3);margin-top:4px;">Upload to ImgBB (max 10MB)</div>
+                            </div>
+                        </div>
+                        <label>Description</label>
+                        <textarea id="productDescription" placeholder="Product description..."></textarea>
+                        <button type="submit" class="submit-btn" id="productSubmitBtn">
+                            <i class="fas fa-save"></i> SAVE PRODUCT
+                        </button>
+                        <button type="button" class="cancel-btn" id="productCancelBtn">CANCEL EDIT</button>
+                    </form>
+                    <p class="form-msg" id="productMsg"></p>
+                </div>
+                <div class="list-card">
+                    <h2><i class="fas fa-box"></i> PRODUCTS <span id="productCount">0 items</span></h2>
+                    <div id="productList"><div class="list-empty"><i class="fas fa-box-open"></i> No products yet</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: CAPES -->
+        <div class="tab-content" id="tabCapes">
+            <div class="admin-grid">
+                <div class="form-card">
+                    <h2 id="capeFormTitle"><i class="fas fa-plus-circle"></i> ADD CAPE</h2>
+                    <form id="capeForm">
+                        <label>Name</label>
+                        <input type="text" id="capeName" placeholder="e.g. Dragon Cape" required>
+                        <label>Price (USD)</label>
+                        <input type="number" id="capePrice" placeholder="5.00" step="0.01" min="0" required>
+                        <label>Image URL</label>
+                        <input type="text" id="capeImage" placeholder="https://example.com/image.png">
+                        <div class="image-upload-container">
+                            <div class="image-preview" id="capeImagePreview">
+                                <span class="placeholder"><i class="fas fa-image"></i></span>
+                            </div>
+                            <div>
+                                <button type="button" class="image-upload-btn" id="capeUploadBtn">
+                                    <i class="fas fa-upload"></i> UPLOAD
+                                </button>
+                                <input type="file" id="capeImageInput" accept="image/*" style="display:none;">
+                                <div style="font-size:6px;color:rgba(255,255,255,0.3);margin-top:4px;">Upload to ImgBB (max 10MB)</div>
+                            </div>
+                        </div>
+                        <label>Description</label>
+                        <textarea id="capeDescription" placeholder="Cape description..."></textarea>
+                        <button type="submit" class="submit-btn" id="capeSubmitBtn">
+                            <i class="fas fa-save"></i> SAVE CAPE
+                        </button>
+                        <button type="button" class="cancel-btn" id="capeCancelBtn">CANCEL EDIT</button>
+                    </form>
+                    <p class="form-msg" id="capeMsg"></p>
+                </div>
+                <div class="list-card">
+                    <h2><i class="fas fa-tshirt"></i> CAPES <span id="capeCount">0 items</span></h2>
+                    <div id="capeList"><div class="list-empty"><i class="fas fa-tshirt"></i> No capes yet</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: ORDERS -->
+        <div class="tab-content" id="tabOrders">
+            <div class="list-card">
+                <h2><i class="fas fa-receipt"></i> Orders <span id="orderCount">0 orders</span></h2>
+                <div id="orderList"><div class="list-empty"><i class="fas fa-receipt"></i> No orders yet</div></div>
+            </div>
+        </div>
+
+        <!-- TAB: SETTINGS -->
+        <div class="tab-content" id="tabSettings">
+            <div class="admin-grid">
+                <div class="form-card">
+                    <h2><i class="fas fa-envelope"></i> GMAIL SMTP SETTINGS</h2>
+                    <p style="font-size:7px;color:rgba(255,255,255,0.4);margin-bottom:15px;">
+                        Configure Gmail to send emails (order confirmations, password reset, etc.)
+                    </p>
+                    <form id="smtpForm">
+                        <label><i class="fas fa-envelope"></i> Gmail Address</label>
+                        <input type="email" id="smtpEmail" placeholder="your-email@gmail.com" required>
+                        
+                        <label><i class="fas fa-lock"></i> App Password</label>
+                        <input type="password" id="smtpPassword" placeholder="16-character app password">
+                        <div style="font-size:6px;color:rgba(255,255,255,0.3);margin-top:-8px;margin-bottom:12px;">
+                            <i class="fas fa-info-circle"></i> 
+                            <a href="https://myaccount.google.com/apppasswords" target="_blank" style="color:#42a5f5;">
+                                Generate App Password
+                            </a>
+                            (Not your Gmail login password!)
+                        </div>
+                        
+                        <label><i class="fas fa-server"></i> Service</label>
+                        <select id="smtpService">
+                            <option value="gmail">Gmail</option>
+                            <option value="outlook">Outlook</option>
+                            <option value="yahoo">Yahoo</option>
+                            <option value="custom">Custom SMTP</option>
+                        </select>
+                        
+                        <div id="customSmtpFields" style="display:none;">
+                            <label>SMTP Host</label>
+                            <input type="text" id="smtpHost" placeholder="smtp.example.com">
+                            <label>SMTP Port</label>
+                            <input type="number" id="smtpPort" placeholder="587">
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="smtpSubmitBtn">
+                            <i class="fas fa-save"></i> SAVE SETTINGS
+                        </button>
+                    </form>
+                    <p class="form-msg" id="smtpMsg"></p>
+                </div>
+
+                <div class="list-card">
+                    <h2><i class="fas fa-paper-plane"></i> TEST EMAIL</h2>
+                    <p style="font-size:7px;color:rgba(255,255,255,0.4);margin-bottom:15px;">
+                        Send a test email to verify your SMTP configuration.
+                    </p>
+                    <form id="testEmailForm">
+                        <label>Send to</label>
+                        <input type="email" id="testEmailTo" placeholder="recipient@example.com" required>
+                        <button type="submit" class="submit-btn" id="testEmailBtn" style="background:linear-gradient(135deg,#42a5f5,#1e88e5);">
+                            <i class="fas fa-paper-plane"></i> SEND TEST EMAIL
+                        </button>
+                    </form>
+                    <p class="form-msg" id="testEmailMsg"></p>
+                    
+                    <div style="margin-top:20px;padding:15px;background:rgba(0,0,0,0.15);border-radius:12px;">
+                        <h3 style="font-size:9px;color:rgba(255,255,255,0.5);">Current Configuration</h3>
+                        <p style="font-size:7px;color:rgba(255,255,255,0.3);margin-top:5px;">
+                            <span id="smtpStatus">Not configured</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // API BASE URL - ប្តូរតាម Server Hosting របស់អ្នក
+        // ==========================================
+        const API_BASE = window.location.origin;
+
+        // ==========================================
+        // TOAST
+        // ==========================================
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(() => { toast.className = 'toast'; }, 3000);
+        }
+
+        // ==========================================
+        // GET TOKEN
+        // ==========================================
+        function getToken() {
+            return localStorage.getItem('token') || '';
+        }
+
+        // ==========================================
+        // API CALL (Admin)
+        // ==========================================
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            const token = getToken();
+            const options = {
+                method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': token ? 'Bearer ' + token : ''
+                }
+            };
+            if (data) {
+                options.body = JSON.stringify(data);
+            }
+            try {
+                const response = await fetch(API_BASE + '/api/admin' + endpoint, options);
+                return await response.json();
+            } catch (error) {
+                return { success: false, message: 'Network error: ' + error.message };
+            }
+        }
+
+        // ==========================================
+        // IMGBB UPLOAD
+        // ==========================================
+        const IMGBB_API_KEY = "f51370b59bfe0e9cca69496eed1ebe32";
+
+        async function uploadToImgBB(file) {
+            const formData = new FormData();
+            formData.append('key', IMGBB_API_KEY);
+            formData.append('image', file);
+
+            try {
+                const response = await fetch('https://api.imgbb.com/1/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) {
+                    return data.data.url;
+                } else {
+                    throw new Error(data.error.message || 'Upload failed');
+                }
+            } catch (error) {
+                console.error('ImgBB upload error:', error);
+                throw error;
+            }
+        }
+
+        function setupImageUpload(uploadBtnId, inputId, previewId, imageInputId) {
+            const uploadBtn = document.getElementById(uploadBtnId);
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            const imageInput = document.getElementById(imageInputId);
+
+            uploadBtn.addEventListener('click', function() {
+                input.click();
+            });
+
+            input.addEventListener('change', async function(e) {
+                const file = this.files[0];
+                if (!file) return;
+
+                if (!file.type.startsWith('image/')) {
+                    showToast('⚠️ Please select an image file!', 'error');
+                    this.value = '';
+                    return;
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+                    showToast('⚠️ Image must be less than 10MB!', 'error');
+                    this.value = '';
+                    return;
+                }
+
+                uploadBtn.disabled = true;
+                uploadBtn.innerHTML = '<span class="upload-spinner"></span> UPLOADING...';
+
+                try {
+                    const imageUrl = await uploadToImgBB(file);
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                    };
+                    reader.readAsDataURL(file);
+                    imageInput.value = imageUrl;
+                    showToast('✅ Image uploaded to ImgBB!', 'success');
+                } catch (error) {
+                    showToast('❌ Upload failed: ' + error.message, 'error');
+                }
+
+                uploadBtn.disabled = false;
+                uploadBtn.innerHTML = '<i class="fas fa-upload"></i> UPLOAD';
+                this.value = '';
+            });
+        }
+
+        // ==========================================
+        // UPDATE STATS
+        // ==========================================
+        async function updateStats() {
+            try {
+                const result = await apiCall('/stats');
+                if (result.success) {
+                    const stats = result.stats || {};
+                    document.getElementById('totalProducts').textContent = stats.totalProducts || 0;
+                    document.getElementById('totalCapes').textContent = stats.totalCapes || 0;
+                    document.getElementById('totalOrders').textContent = stats.totalOrders || 0;
+                    document.getElementById('dashProducts').textContent = stats.totalProducts || 0;
+                    document.getElementById('dashCapes').textContent = stats.totalCapes || 0;
+                    document.getElementById('dashOrders').textContent = stats.totalOrders || 0;
+                }
+            } catch (error) {
+                console.error('Error updating stats:', error);
+            }
+        }
+
+        // ==========================================
+        // PRODUCT CRUD (API)
+        // ==========================================
+        let editingProductId = null;
+
+        async function loadProducts() {
+            const list = document.getElementById('productList');
+            list.innerHTML = '<div class="list-empty"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+            
+            try {
+                const result = await apiCall('/products');
+                if (result.success) {
+                    renderProducts(result.products || []);
+                } else {
+                    list.innerHTML = '<div class="list-empty"><i class="fas fa-box-open"></i> Error loading products</div>';
+                    showToast('❌ Failed to load products', 'error');
+                }
+            } catch (error) {
+                list.innerHTML = '<div class="list-empty"><i class="fas fa-box-open"></i> Network error</div>';
+                showToast('❌ Network error', 'error');
+            }
+        }
+
+        function renderProducts(products) {
+            const list = document.getElementById('productList');
+            if (products.length === 0) {
+                list.innerHTML = '<div class="list-empty"><i class="fas fa-box-open"></i> No products yet</div>';
+            } else {
+                list.innerHTML = products.map(p => `
+                    <div class="list-item">
+                        <img src="${p.image || '/logo/cyber.png'}" onerror="this.src='/logo/cyber.png'">
+                        <div class="info">
+                            <h3>${p.name}</h3>
+                            <p><span class="price">$${Number(p.price).toFixed(2)}</span></p>
+                            <p style="font-size:6px;color:rgba(255,255,255,0.3);">${p.description || ''}</p>
+                            <p style="font-size:5px;color:rgba(255,255,255,0.2);">ID: ${p.id}</p>
+                        </div>
+                        <div class="actions">
+                            <button class="edit-btn" onclick="editProduct('${p.id}')"><i class="fas fa-pen"></i></button>
+                            <button class="delete-btn" onclick="deleteProduct('${p.id}','${p.name}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('productCount').textContent = products.length + ' items';
+        }
+
+        document.getElementById('productForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('productName').value.trim();
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const image = document.getElementById('productImage').value.trim();
+            const description = document.getElementById('productDescription').value.trim();
+            const btn = document.getElementById('productSubmitBtn');
+            const msg = document.getElementById('productMsg');
+
+            if (!name || isNaN(price)) {
+                msg.textContent = '❌ Name and price are required!';
+                msg.className = 'form-msg error';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> SAVING...';
+            msg.textContent = '';
+            msg.className = 'form-msg';
+
+            try {
+                const data = { name, price, image, description };
+                let result;
+
+                if (editingProductId) {
+                    result = await apiCall('/products/' + editingProductId, 'PUT', data);
+                } else {
+                    result = await apiCall('/products', 'POST', data);
+                }
+
+                if (result.success) {
+                    msg.textContent = '✅ Product saved successfully!';
+                    msg.className = 'form-msg success';
+                    resetProductForm();
+                    loadProducts();
+                    updateStats();
+                    showToast('✅ Product saved!');
+                } else {
+                    msg.textContent = '❌ ' + (result.message || 'Failed to save');
+                    msg.className = 'form-msg error';
+                    showToast('❌ ' + result.message, 'error');
+                }
+            } catch (error) {
+                msg.textContent = '❌ ' + error.message;
+                msg.className = 'form-msg error';
+                showToast('❌ ' + error.message, 'error');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-save"></i> SAVE PRODUCT';
+        });
+
+        function resetProductForm() {
+            editingProductId = null;
+            document.getElementById('productFormTitle').innerHTML = '<i class="fas fa-plus-circle"></i> ADD PRODUCT';
+            document.getElementById('productSubmitBtn').innerHTML = '<i class="fas fa-save"></i> SAVE PRODUCT';
+            document.getElementById('productCancelBtn').style.display = 'none';
+            document.getElementById('productForm').reset();
+            document.getElementById('productMsg').textContent = '';
+            document.getElementById('productImagePreview').innerHTML = '<span class="placeholder"><i class="fas fa-image"></i></span>';
+            document.getElementById('productImage').value = '';
+        }
+
+        async function editProduct(id) {
+            try {
+                const result = await apiCall('/products/' + id);
+                if (result.success && result.product) {
+                    const p = result.product;
+                    editingProductId = id;
+                    document.getElementById('productName').value = p.name;
+                    document.getElementById('productPrice').value = p.price;
+                    document.getElementById('productImage').value = p.image || '';
+                    document.getElementById('productDescription').value = p.description || '';
+
+                    const preview = document.getElementById('productImagePreview');
+                    if (p.image) {
+                        preview.innerHTML = `<img src="${p.image}" alt="Preview">`;
+                    } else {
+                        preview.innerHTML = '<span class="placeholder"><i class="fas fa-image"></i></span>';
+                    }
+
+                    document.getElementById('productFormTitle').innerHTML = '<i class="fas fa-edit"></i> EDIT PRODUCT';
+                    document.getElementById('productSubmitBtn').innerHTML = '<i class="fas fa-save"></i> UPDATE PRODUCT';
+                    document.getElementById('productCancelBtn').style.display = 'block';
+                    document.getElementById('productMsg').textContent = '';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    showToast('❌ Product not found', 'error');
+                }
+            } catch (error) {
+                showToast('❌ Error loading product', 'error');
+            }
+        }
+
+        async function deleteProduct(id, name) {
+            if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
+            try {
+                const result = await apiCall('/products/' + id, 'DELETE');
+                if (result.success) {
+                    loadProducts();
+                    updateStats();
+                    if (editingProductId == id) resetProductForm();
+                    showToast('✅ Product deleted!');
+                } else {
+                    showToast('❌ ' + result.message, 'error');
+                }
+            } catch (error) {
+                showToast('❌ ' + error.message, 'error');
+            }
+        }
+
+        document.getElementById('productCancelBtn').addEventListener('click', resetProductForm);
+
+        // ==========================================
+        // CAPE CRUD (API)
+        // ==========================================
+        let editingCapeId = null;
+
+        async function loadCapes() {
+            const list = document.getElementById('capeList');
+            list.innerHTML = '<div class="list-empty"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+            
+            try {
+                const result = await apiCall('/capes');
+                if (result.success) {
+                    renderCapes(result.capes || []);
+                } else {
+                    list.innerHTML = '<div class="list-empty"><i class="fas fa-tshirt"></i> Error loading capes</div>';
+                }
+            } catch (error) {
+                list.innerHTML = '<div class="list-empty"><i class="fas fa-tshirt"></i> Network error</div>';
+            }
+        }
+
+        function renderCapes(capes) {
+            const list = document.getElementById('capeList');
+            if (capes.length === 0) {
+                list.innerHTML = '<div class="list-empty"><i class="fas fa-tshirt"></i> No capes yet</div>';
+            } else {
+                list.innerHTML = capes.map(c => `
+                    <div class="list-item">
+                        <img src="${c.image || '/logo/cyber.png'}" onerror="this.src='/logo/cyber.png'">
+                        <div class="info">
+                            <h3>${c.name}</h3>
+                            <p><span class="price">$${Number(c.price).toFixed(2)}</span></p>
+                            <p style="font-size:6px;color:rgba(255,255,255,0.3);">${c.description || ''}</p>
+                            <p style="font-size:5px;color:rgba(255,255,255,0.2);">ID: ${c.id}</p>
+                        </div>
+                        <div class="actions">
+                            <button class="edit-btn" onclick="editCape('${c.id}')"><i class="fas fa-pen"></i></button>
+                            <button class="delete-btn" onclick="deleteCape('${c.id}','${c.name}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('capeCount').textContent = capes.length + ' items';
+        }
+
+        document.getElementById('capeForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('capeName').value.trim();
+            const price = parseFloat(document.getElementById('capePrice').value);
+            const image = document.getElementById('capeImage').value.trim();
+            const description = document.getElementById('capeDescription').value.trim();
+            const btn = document.getElementById('capeSubmitBtn');
+            const msg = document.getElementById('capeMsg');
+
+            if (!name || isNaN(price)) {
+                msg.textContent = '❌ Name and price are required!';
+                msg.className = 'form-msg error';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> SAVING...';
+            msg.textContent = '';
+            msg.className = 'form-msg';
+
+            try {
+                const data = { name, price, image, description };
+                let result;
+
+                if (editingCapeId) {
+                    result = await apiCall('/capes/' + editingCapeId, 'PUT', data);
+                } else {
+                    result = await apiCall('/capes', 'POST', data);
+                }
+
+                if (result.success) {
+                    msg.textContent = '✅ Cape saved successfully!';
+                    msg.className = 'form-msg success';
+                    resetCapeForm();
+                    loadCapes();
+                    updateStats();
+                    showToast('✅ Cape saved!');
+                } else {
+                    msg.textContent = '❌ ' + (result.message || 'Failed to save');
+                    msg.className = 'form-msg error';
+                    showToast('❌ ' + result.message, 'error');
+                }
+            } catch (error) {
+                msg.textContent = '❌ ' + error.message;
+                msg.className = 'form-msg error';
+                showToast('❌ ' + error.message, 'error');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-save"></i> SAVE CAPE';
+        });
+
+        function resetCapeForm() {
+            editingCapeId = null;
+            document.getElementById('capeFormTitle').innerHTML = '<i class="fas fa-plus-circle"></i> ADD CAPE';
+            document.getElementById('capeSubmitBtn').innerHTML = '<i class="fas fa-save"></i> SAVE CAPE';
+            document.getElementById('capeCancelBtn').style.display = 'none';
+            document.getElementById('capeForm').reset();
+            document.getElementById('capeMsg').textContent = '';
+            document.getElementById('capeImagePreview').innerHTML = '<span class="placeholder"><i class="fas fa-image"></i></span>';
+            document.getElementById('capeImage').value = '';
+        }
+
+        async function editCape(id) {
+            try {
+                const result = await apiCall('/capes/' + id);
+                if (result.success && result.cape) {
+                    const c = result.cape;
+                    editingCapeId = id;
+                    document.getElementById('capeName').value = c.name;
+                    document.getElementById('capePrice').value = c.price;
+                    document.getElementById('capeImage').value = c.image || '';
+                    document.getElementById('capeDescription').value = c.description || '';
+
+                    const preview = document.getElementById('capeImagePreview');
+                    if (c.image) {
+                        preview.innerHTML = `<img src="${c.image}" alt="Preview">`;
+                    } else {
+                        preview.innerHTML = '<span class="placeholder"><i class="fas fa-image"></i></span>';
+                    }
+
+                    document.getElementById('capeFormTitle').innerHTML = '<i class="fas fa-edit"></i> EDIT CAPE';
+                    document.getElementById('capeSubmitBtn').innerHTML = '<i class="fas fa-save"></i> UPDATE CAPE';
+                    document.getElementById('capeCancelBtn').style.display = 'block';
+                    document.getElementById('capeMsg').textContent = '';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    showToast('❌ Cape not found', 'error');
+                }
+            } catch (error) {
+                showToast('❌ Error loading cape', 'error');
+            }
+        }
+
+        async function deleteCape(id, name) {
+            if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
+            try {
+                const result = await apiCall('/capes/' + id, 'DELETE');
+                if (result.success) {
+                    loadCapes();
+                    updateStats();
+                    if (editingCapeId == id) resetCapeForm();
+                    showToast('✅ Cape deleted!');
+                } else {
+                    showToast('❌ ' + result.message, 'error');
+                }
+            } catch (error) {
+                showToast('❌ ' + error.message, 'error');
+            }
+        }
+
+        document.getElementById('capeCancelBtn').addEventListener('click', resetCapeForm);
+
+        // ==========================================
+        // ORDERS CRUD (API)
+        // ==========================================
+        async function loadOrders() {
+            const list = document.getElementById('orderList');
+            list.innerHTML = '<div class="list-empty"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+            
+            try {
+                const result = await apiCall('/orders');
+                if (result.success) {
+                    renderOrders(result.orders || []);
+                } else {
+                    list.innerHTML = '<div class="list-empty"><i class="fas fa-receipt"></i> Error loading orders</div>';
+                }
+            } catch (error) {
+                list.innerHTML = '<div class="list-empty"><i class="fas fa-receipt"></i> Network error</div>';
+            }
+        }
+
+        function renderOrders(orders) {
+            const list = document.getElementById('orderList');
+            if (orders.length === 0) {
+                list.innerHTML = '<div class="list-empty"><i class="fas fa-receipt"></i> No orders yet</div>';
+            } else {
+                list.innerHTML = orders.map(o => `
+                    <div class="list-item">
+                        <div class="info">
+                            <h3>Order #${o.id}</h3>
+                            <p>Items: ${o.items ? o.items.join(', ') : 'N/A'}</p>
+                            <p><span class="price">$${Number(o.total).toFixed(2)}</span></p>
+                            <p style="font-size:6px;color:rgba(255,255,255,0.3);">Status: ${o.status || 'pending'}</p>
+                            <p style="font-size:5px;color:rgba(255,255,255,0.2);">ID: ${o.id}</p>
+                        </div>
+                        <div class="actions">
+                            <button class="edit-btn" onclick="editOrder('${o.id}')"><i class="fas fa-pen"></i></button>
+                            <button class="delete-btn" onclick="deleteOrder('${o.id}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('orderCount').textContent = orders.length + ' orders';
+        }
+
+        async function editOrder(id) {
+            const newStatus = prompt('Update order status (pending/completed/cancelled):', 'pending');
+            if (newStatus && ['pending', 'completed', 'cancelled'].includes(newStatus)) {
+                const result = await apiCall('/orders/' + id, 'PUT', { status: newStatus });
+                if (result.success) {
+                    loadOrders();
+                    showToast('✅ Order updated!');
+                } else {
+                    showToast('❌ ' + result.message, 'error');
+                }
+            }
+        }
+
+        async function deleteOrder(id) {
+            if (!confirm('Delete this order?')) return;
+            const result = await apiCall('/orders/' + id, 'DELETE');
+            if (result.success) {
+                loadOrders();
+                updateStats();
+                showToast('✅ Order deleted!');
+            } else {
+                showToast('❌ ' + result.message, 'error');
+            }
+        }
+
+        // ==========================================
+        // SMTP (Gmail) CRUD
+        // ==========================================
+
+        async function loadSmtpConfig() {
+            try {
+                const result = await apiCall('/smtp');
+                if (result.success && result.config) {
+                    const config = result.config;
+                    document.getElementById('smtpEmail').value = config.email || '';
+                    document.getElementById('smtpService').value = config.service || 'gmail';
+                    
+                    const statusEl = document.getElementById('smtpStatus');
+                    if (config.email) {
+                        statusEl.innerHTML = `✅ Configured: <span style="color:#FFEA00;">${config.email}</span> ${config.hasPassword ? '(Password set)' : '(⚠️ Password missing)'}`;
+                        statusEl.style.color = '#51cf66';
+                    } else {
+                        statusEl.textContent = '⚠️ Not configured';
+                        statusEl.style.color = '#ff6b6b';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading SMTP config:', error);
+            }
+        }
+
+        document.getElementById('smtpForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('smtpEmail').value.trim();
+            const password = document.getElementById('smtpPassword').value.trim();
+            const service = document.getElementById('smtpService').value;
+            const btn = document.getElementById('smtpSubmitBtn');
+            const msg = document.getElementById('smtpMsg');
+
+            if (!email) {
+                msg.textContent = '❌ Gmail address is required!';
+                msg.className = 'form-msg error';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> SAVING...';
+            msg.textContent = '';
+            msg.className = 'form-msg';
+
+            try {
+                const data = { email, password, service };
+                const result = await apiCall('/smtp', 'POST', data);
+                
+                if (result.success) {
+                    msg.textContent = '✅ SMTP settings saved successfully!';
+                    msg.className = 'form-msg success';
+                    showToast('✅ SMTP saved!');
+                    loadSmtpConfig();
+                } else {
+                    msg.textContent = '❌ ' + (result.message || 'Failed to save');
+                    msg.className = 'form-msg error';
+                    showToast('❌ ' + result.message, 'error');
+                }
+            } catch (error) {
+                msg.textContent = '❌ ' + error.message;
+                msg.className = 'form-msg error';
+                showToast('❌ ' + error.message, 'error');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-save"></i> SAVE SETTINGS';
+            document.getElementById('smtpPassword').value = '';
+        });
+
+        document.getElementById('testEmailForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const to = document.getElementById('testEmailTo').value.trim();
+            const btn = document.getElementById('testEmailBtn');
+            const msg = document.getElementById('testEmailMsg');
+
+            if (!to) {
+                msg.textContent = '❌ Recipient email is required!';
+                msg.className = 'form-msg error';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> SENDING...';
+            msg.textContent = '';
+            msg.className = 'form-msg';
+
+            try {
+                const result = await apiCall('/smtp/test', 'POST', { to });
+                
+                if (result.success) {
+                    msg.textContent = '✅ Test email sent successfully to ' + to;
+                    msg.className = 'form-msg success';
+                    showToast('✅ Test email sent!');
+                } else {
+                    msg.textContent = '❌ ' + (result.message || 'Failed to send');
+                    msg.className = 'form-msg error';
+                    showToast('❌ ' + result.message, 'error');
+                }
+            } catch (error) {
+                msg.textContent = '❌ ' + error.message;
+                msg.className = 'form-msg error';
+                showToast('❌ ' + error.message, 'error');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> SEND TEST EMAIL';
+        });
+
+        document.getElementById('smtpService').addEventListener('change', function() {
+            const customFields = document.getElementById('customSmtpFields');
+            if (this.value === 'custom') {
+                customFields.style.display = 'block';
+            } else {
+                customFields.style.display = 'none';
+            }
+        });
+
+        // Load SMTP config when Settings tab is clicked
+        document.querySelector('[data-tab="settings"]').addEventListener('click', function() {
+            loadSmtpConfig();
+        });
+
+        // ==========================================
+        // REFRESH DATA
+        // ==========================================
+        function refreshData() {
+            loadProducts();
+            loadCapes();
+            loadOrders();
+            updateStats();
+            showToast('🔄 Data refreshed!');
+        }
+
+        // ==========================================
+        // LOGIN
+        // ==========================================
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('loginBtn');
+            const msg = document.getElementById('loginMsg');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading-spinner"></span> LOGGING IN...';
+            msg.textContent = '';
+            msg.className = 'login-error';
+
+            try {
+                const encryptedPassword = btoa(password);
+
+                const response = await fetch(API_BASE + '/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password: encryptedPassword })
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.token) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('admin_email', email);
+                    localStorage.setItem('admin_password', password);
+
+                    msg.textContent = '✅ Login successful!';
+                    msg.className = 'login-error success';
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('adminPanel').classList.remove('hidden');
+
+                    loadProducts();
+                    loadCapes();
+                    loadOrders();
+                    updateStats();
+                    showToast('✅ Welcome Admin!');
+                } else {
+                    msg.textContent = '❌ ' + (data.message || 'Login failed!');
+                    msg.className = 'login-error';
+                }
+            } catch (error) {
+                msg.textContent = '❌ Network error: ' + error.message;
+                msg.className = 'login-error';
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> LOGIN';
+        });
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                localStorage.removeItem('admin_email');
+                localStorage.removeItem('admin_password');
+                document.getElementById('loginScreen').classList.remove('hidden');
+                document.getElementById('adminPanel').classList.add('hidden');
+                showToast('Logged out!');
+            }
+        }
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        // ==========================================
+        // CHECK SESSION
+        // ==========================================
+        function checkAdminSession() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            if (token && user) {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                loadProducts();
+                loadCapes();
+                loadOrders();
+                updateStats();
+                return true;
+            }
+            return false;
+        }
+
+        // ==========================================
+        // TABS
+        // ==========================================
+        document.querySelectorAll('.admin-tabs .tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tab = this.dataset.tab;
+                document.querySelectorAll('.admin-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                const tabId = 'tab' + tab.charAt(0).toUpperCase() + tab.slice(1);
+                document.getElementById(tabId).classList.add('active');
+                if (tab === 'products') loadProducts();
+                if (tab === 'capes') loadCapes();
+                if (tab === 'orders') loadOrders();
+                if (tab === 'settings') loadSmtpConfig();
+            });
+        });
+
+        // ==========================================
+        // DOMContentLoaded
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('loginEmail').value = 'admin@cyberstore.com';
+
+            setupImageUpload('productUploadBtn', 'productImageInput', 'productImagePreview', 'productImage');
+            setupImageUpload('capeUploadBtn', 'capeImageInput', 'capeImagePreview', 'capeImage');
+
+            if (checkAdminSession()) {
+                console.log('✅ Admin session found, loading data...');
+                loadSmtpConfig();
+            } else {
+                console.log('⚠️ No admin session, showing login.');
+            }
+        });
+    </script>
+</body>
+</html>
