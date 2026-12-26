@@ -15,13 +15,14 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
+      max-parallel: 10   # fewer parallel downloads, fewer 429 errors
       matrix:
         include:
           - { name: forge-1.12.2,  dir: forge-1.12.2,     mc: "1.12.2",  java: "8",  gradle: "4.10.3" }
           - { name: legacy-1.13.2, dir: legacy-1.13,      mc: "1.13.2",  java: "21", gradle: "9.2.1" }
-          - { name: fabric-1.14, dir: fabric-1.14-1.15, mc: "1.14", java: "21", gradle: "9.2.1" }
-          - { name: fabric-1.14.1, dir: fabric-1.14-1.15, mc: "1.14.1", java: "21", gradle: "9.2.1" }
-          - { name: fabric-1.14.2, dir: fabric-1.14-1.15, mc: "1.14.2", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.14, dir: fabric-1.14-1.15, mc: "1.14", java: "21", gradle: "9.2.1", compile: "1.14.3" }
+          - { name: fabric-1.14.1, dir: fabric-1.14-1.15, mc: "1.14.1", java: "21", gradle: "9.2.1", compile: "1.14.3" }
+          - { name: fabric-1.14.2, dir: fabric-1.14-1.15, mc: "1.14.2", java: "21", gradle: "9.2.1", compile: "1.14.3" }
           - { name: fabric-1.14.3, dir: fabric-1.14-1.15, mc: "1.14.3", java: "21", gradle: "9.2.1" }
           - { name: fabric-1.14.4, dir: fabric-1.14-1.15, mc: "1.14.4", java: "21", gradle: "9.2.1" }
           - { name: fabric-1.15, dir: fabric-1.14-1.15, mc: "1.15", java: "21", gradle: "9.2.1" }
@@ -111,7 +112,8 @@ jobs:
         shell: bash
         env:
           DIR: ${{ matrix.dir }}
-          MC: ${{ matrix.mc }}
+          # Yarn for 1.14-1.14.2 cannot be remapped; intermediary names match 1.14.3
+          MC: ${{ matrix.compile || matrix.mc }}
           RELEASE: ${{ matrix.release }}
         run: |
           args=()
@@ -136,7 +138,16 @@ jobs:
           if [ "$DIR" = "fabric-1.16-1.21" ]; then
             args+=("-Pminecraft_range=$MC" "-Pjava_release=$RELEASE")
           fi
-          gradle -p "$DIR" build "${args[@]}" --no-daemon --stacktrace 2>&1 | tee build.log
+          # Retry only when a download server is rate limiting or unavailable
+          for attempt in 1 2 3; do
+            if gradle -p "$DIR" build "${args[@]}" --no-daemon --stacktrace 2>&1 | tee build.log; then
+              break
+            fi
+            if [ "$attempt" = 3 ] || ! grep -qE 'status code (429|50[234])' build.log; then
+              exit 1
+            fi
+            sleep $((attempt * 60))
+          done
           # A green build can still carry a hook that will never apply
           if grep -q 'Cannot remap' build.log; then
             echo "::warning::$DIR $MC: a mixin target was not found, check this jar in game"
@@ -154,6 +165,26 @@ jobs:
             jar=$(find "$DIR/build/libs" -name '*.jar' ! -name '*-dev.jar' ! -name '*-sources.jar')
             cp "$jar" "out/khmer-chat-$NAME.jar"
           fi
+
+      - name: Set the real Minecraft version in the jar
+        if: matrix.compile
+        env:
+          MC: ${{ matrix.mc }}
+          NAME: ${{ matrix.name }}
+        run: |
+          python3 - "out/khmer-chat-$NAME.jar" "$MC" <<'PY'
+          import json, os, sys, zipfile
+          jar, mc = sys.argv[1:]
+          with zipfile.ZipFile(jar) as src, zipfile.ZipFile(jar + ".tmp", "w", zipfile.ZIP_DEFLATED) as dst:
+              for item in src.infolist():
+                  data = src.read(item)
+                  if item.filename == "fabric.mod.json":
+                      meta = json.loads(data)
+                      meta["depends"]["minecraft"] = mc
+                      data = json.dumps(meta, ensure_ascii=False).encode()
+                  dst.writestr(item, data)
+          os.replace(jar + ".tmp", jar)
+          PY
 
       - uses: actions/upload-artifact@v6
         with:
