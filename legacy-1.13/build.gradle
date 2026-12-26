@@ -8,8 +8,8 @@ base { archivesName = "khmer-chat-${project.minecraft_version}" }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings legacy.yarn(project.minecraft_version, project.yarn_build)
-    modImplementation "net.fabricmc:fabric-loader:0.18.3"
+    mappings legacy.yarn(project.minecraft_version, project.yarn_build as Integer)
+    modImplementation "net.fabricmc:fabric-loader:0.16.14"
 }
 
 processResources {

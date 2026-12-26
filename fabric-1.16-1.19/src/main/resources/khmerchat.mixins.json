@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.khmerchat.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "TextVisitFactoryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

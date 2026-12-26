@@ -1,0 +1,120 @@
+name: build-all
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: forge-1.12.2,  dir: forge-1.12.2,     mc: "1.12.2",  java: "8",  gradle: "4.10.3" }
+          - { name: legacy-1.13.2, dir: legacy-1.13,      mc: "1.13.2",  java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.14.4, dir: fabric-1.14-1.15, mc: "1.14.4",  java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.15.2, dir: fabric-1.14-1.15, mc: "1.15.2",  java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.16.5, dir: fabric-1.16-1.19, mc: "1.16.5",  java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.17.1, dir: fabric-1.16-1.19, mc: "1.17.1",  java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.18.2, dir: fabric-1.16-1.19, mc: "1.18.2",  java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.19.4, dir: fabric-1.16-1.19, mc: "1.19.4",  java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.20.1, dir: fabric-1.16-1.21, mc: "1.20.1",  java: "21", gradle: "9.2.1", release: "17" }
+          - { name: fabric-1.20.4, dir: fabric-1.16-1.21, mc: "1.20.4",  java: "21", gradle: "9.2.1", release: "17" }
+          - { name: fabric-1.21.1, dir: fabric-1.16-1.21, mc: "1.21.1",  java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.4, dir: fabric-1.16-1.21, mc: "1.21.4",  java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.11, dir: fabric-1.16-1.21, mc: "1.21.11", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-26.4.1, dir: fabric-26.x,      mc: "26.4.1",  java: "25", gradle: "9.8.0" }
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: ${{ matrix.gradle }}
+
+      # Forge module has no resources of its own; it loads these from the jar root
+      - name: Copy Forge resources
+        if: matrix.dir == 'forge-1.12.2'
+        run: |
+          src=fabric-1.14-1.15/src/main/resources
+          mkdir -p forge-1.12.2/src/main/resources
+          cp "$src/khmer-shape.bin" "$src/assets/khmerchat/font/noto_sans_khmer_shaped.ttf" forge-1.12.2/src/main/resources/
+
+      - name: Build
+        env:
+          DIR: ${{ matrix.dir }}
+          MC: ${{ matrix.mc }}
+          RELEASE: ${{ matrix.release }}
+        run: |
+          args=()
+          case "$DIR" in
+            fabric-1.1*)
+              yarn=$(python3 - "$MC" <<'PY'
+          import json, sys, urllib.request
+          url = f"https://meta.fabricmc.net/v2/versions/yarn/{sys.argv[1]}"
+          req = urllib.request.Request(url, headers={"User-Agent": "khmerchat-build"})
+          data = json.load(urllib.request.urlopen(req, timeout=60))
+          if not data:
+              sys.exit(f"No yarn mappings for {sys.argv[1]}")
+          print(data[0]["version"])
+          PY
+              )
+              args+=("-Pminecraft_version=$MC" "-Pyarn_mappings=$yarn")
+              ;;
+            fabric-26.x)
+              args+=("-Pminecraft_version=$MC")
+              ;;
+          esac
+          if [ "$DIR" = "fabric-1.16-1.21" ]; then
+            args+=("-Pminecraft_range=$MC" "-Pjava_release=$RELEASE")
+          fi
+          gradle -p "$DIR" build "${args[@]}" --no-daemon --stacktrace
+
+      - name: Collect jar
+        env:
+          DIR: ${{ matrix.dir }}
+          NAME: ${{ matrix.name }}
+        run: |
+          mkdir -p out
+          if [ "$DIR" = "fabric-1.16-1.21" ]; then
+            cp "$DIR"/build/libs/*-protected.jar "out/khmer-chat-$NAME.jar"
+          else
+            jar=$(find "$DIR/build/libs" -name '*.jar' ! -name '*-dev.jar' ! -name '*-sources.jar')
+            cp "$jar" "out/khmer-chat-$NAME.jar"
+          fi
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.name }}
+          path: out/*.jar
+          if-no-files-found: error
+
+  universal:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v7
+        with:
+          path: dist
+
+      - name: Merge jars
+        run: python3 merge.py dist khmer-chat-universal.jar
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: khmer-chat-universal
+          path: khmer-chat-universal.jar
