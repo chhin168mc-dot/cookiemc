@@ -19,18 +19,56 @@ jobs:
         include:
           - { name: forge-1.12.2,  dir: forge-1.12.2,     mc: "1.12.2",  java: "8",  gradle: "4.10.3" }
           - { name: legacy-1.13.2, dir: legacy-1.13,      mc: "1.13.2",  java: "21", gradle: "9.2.1" }
-          - { name: fabric-1.14.4, dir: fabric-1.14-1.15, mc: "1.14.4",  java: "21", gradle: "9.2.1" }
-          - { name: fabric-1.15.2, dir: fabric-1.14-1.15, mc: "1.15.2",  java: "21", gradle: "9.2.1" }
-          - { name: fabric-1.16.5, dir: fabric-1.16-1.19, mc: "1.16.5",  java: "21", gradle: "9.2.1" }
-          - { name: fabric-1.17.1, dir: fabric-1.16-1.19, mc: "1.17.1",  java: "21", gradle: "9.2.1" }
-          - { name: fabric-1.18.2, dir: fabric-1.16-1.19, mc: "1.18.2",  java: "21", gradle: "9.2.1" }
-          - { name: fabric-1.19.4, dir: fabric-1.16-1.19, mc: "1.19.4",  java: "21", gradle: "9.2.1" }
-          - { name: fabric-1.20.1, dir: fabric-1.16-1.21, mc: "1.20.1",  java: "21", gradle: "9.2.1", release: "17" }
-          - { name: fabric-1.20.4, dir: fabric-1.16-1.21, mc: "1.20.4",  java: "21", gradle: "9.2.1", release: "17" }
-          - { name: fabric-1.21.1, dir: fabric-1.16-1.21, mc: "1.21.1",  java: "21", gradle: "9.2.1", release: "21" }
-          - { name: fabric-1.21.4, dir: fabric-1.16-1.21, mc: "1.21.4",  java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.14, dir: fabric-1.14-1.15, mc: "1.14", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.14.1, dir: fabric-1.14-1.15, mc: "1.14.1", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.14.2, dir: fabric-1.14-1.15, mc: "1.14.2", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.14.3, dir: fabric-1.14-1.15, mc: "1.14.3", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.14.4, dir: fabric-1.14-1.15, mc: "1.14.4", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.15, dir: fabric-1.14-1.15, mc: "1.15", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.15.1, dir: fabric-1.14-1.15, mc: "1.15.1", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.15.2, dir: fabric-1.14-1.15, mc: "1.15.2", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.16, dir: fabric-1.16-1.19, mc: "1.16", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.16.1, dir: fabric-1.16-1.19, mc: "1.16.1", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.16.2, dir: fabric-1.16-1.19, mc: "1.16.2", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.16.3, dir: fabric-1.16-1.19, mc: "1.16.3", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.16.4, dir: fabric-1.16-1.19, mc: "1.16.4", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.16.5, dir: fabric-1.16-1.19, mc: "1.16.5", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.17, dir: fabric-1.16-1.19, mc: "1.17", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.17.1, dir: fabric-1.16-1.19, mc: "1.17.1", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.18, dir: fabric-1.16-1.19, mc: "1.18", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.18.1, dir: fabric-1.16-1.19, mc: "1.18.1", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.18.2, dir: fabric-1.16-1.19, mc: "1.18.2", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.19, dir: fabric-1.16-1.19, mc: "1.19", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.19.1, dir: fabric-1.16-1.19, mc: "1.19.1", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.19.2, dir: fabric-1.16-1.19, mc: "1.19.2", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.19.3, dir: fabric-1.16-1.19, mc: "1.19.3", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.19.4, dir: fabric-1.16-1.19, mc: "1.19.4", java: "21", gradle: "9.2.1" }
+          - { name: fabric-1.20, dir: fabric-1.16-1.21, mc: "1.20", java: "21", gradle: "9.2.1", release: "17" }
+          - { name: fabric-1.20.1, dir: fabric-1.16-1.21, mc: "1.20.1", java: "21", gradle: "9.2.1", release: "17" }
+          - { name: fabric-1.20.2, dir: fabric-1.16-1.21, mc: "1.20.2", java: "21", gradle: "9.2.1", release: "17" }
+          - { name: fabric-1.20.3, dir: fabric-1.16-1.21, mc: "1.20.3", java: "21", gradle: "9.2.1", release: "17" }
+          - { name: fabric-1.20.4, dir: fabric-1.16-1.21, mc: "1.20.4", java: "21", gradle: "9.2.1", release: "17" }
+          - { name: fabric-1.20.5, dir: fabric-1.16-1.21, mc: "1.20.5", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.20.6, dir: fabric-1.16-1.21, mc: "1.20.6", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21, dir: fabric-1.16-1.21, mc: "1.21", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.1, dir: fabric-1.16-1.21, mc: "1.21.1", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.2, dir: fabric-1.16-1.21, mc: "1.21.2", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.3, dir: fabric-1.16-1.21, mc: "1.21.3", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.4, dir: fabric-1.16-1.21, mc: "1.21.4", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.5, dir: fabric-1.16-1.21, mc: "1.21.5", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.6, dir: fabric-1.16-1.21, mc: "1.21.6", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.7, dir: fabric-1.16-1.21, mc: "1.21.7", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.8, dir: fabric-1.16-1.21, mc: "1.21.8", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.9, dir: fabric-1.16-1.21, mc: "1.21.9", java: "21", gradle: "9.2.1", release: "21" }
+          - { name: fabric-1.21.10, dir: fabric-1.16-1.21, mc: "1.21.10", java: "21", gradle: "9.2.1", release: "21" }
           - { name: fabric-1.21.11, dir: fabric-1.16-1.21, mc: "1.21.11", java: "21", gradle: "9.2.1", release: "21" }
-          - { name: fabric-26.4.1, dir: fabric-26.x,      mc: "26.4.1",  java: "25", gradle: "9.8.0" }
+          - { name: fabric-26.1, dir: fabric-26.x, mc: "26.1", java: "25", gradle: "9.8.0" }
+          - { name: fabric-26.1.1, dir: fabric-26.x, mc: "26.1.1", java: "25", gradle: "9.8.0" }
+          - { name: fabric-26.1.2, dir: fabric-26.x, mc: "26.1.2", java: "25", gradle: "9.8.0" }
+          - { name: fabric-26.2, dir: fabric-26.x, mc: "26.2", java: "25", gradle: "9.8.0" }
+          - { name: fabric-26.3, dir: fabric-26.x, mc: "26.3", java: "25", gradle: "9.8.0" }
+          - { name: fabric-26.4, dir: fabric-26.x, mc: "26.4", java: "25", gradle: "9.8.0" }
+          - { name: fabric-26.4.1, dir: fabric-26.x, mc: "26.4.1", java: "25", gradle: "9.8.0" }
     steps:
       - uses: actions/checkout@v5
 
@@ -51,15 +89,26 @@ jobs:
           mkdir -p forge-1.12.2/src/main/resources
           cp "$src/khmer-shape.bin" "$src/assets/khmerchat/font/noto_sans_khmer_shaped.ttf" forge-1.12.2/src/main/resources/
 
-      # Yarn moved TextVisitFactory: client.font up to 1.18, text in 1.19.4
-      - name: Fix imports for 1.16-1.18
-        if: startsWith(matrix.mc, '1.16') || startsWith(matrix.mc, '1.17') || startsWith(matrix.mc, '1.18')
+      # Yarn names differ inside 1.16-1.19.2; the source is written for 1.19.3+
+      - name: Adapt mixin names for older versions
+        if: matrix.dir == 'fabric-1.16-1.19'
+        env:
+          MC: ${{ matrix.mc }}
         run: |
           f=fabric-1.16-1.19/src/main/java/com/example/khmerchat/mixin/TextVisitFactoryMixin.java
-          sed -i 's/import net\.minecraft\.text\.TextVisitFactory;/import net.minecraft.client.font.TextVisitFactory;/' "$f"
-          grep -q 'import net.minecraft.client.font.TextVisitFactory;' "$f"
+          case "$MC" in
+            1.16*|1.17*|1.18*|1.19|1.19.1|1.19.2)
+              sed -i 's/import net\.minecraft\.text\.TextVisitFactory;/import net.minecraft.client.font.TextVisitFactory;/' "$f"
+              ;;
+          esac
+          case "$MC" in
+            1.16|1.16.1)
+              sed -i 's#Lnet/minecraft/text/CharacterVisitor;#Lnet/minecraft/client/font/TextVisitFactory$CharacterVisitor;#g' "$f"
+              ;;
+          esac
 
       - name: Build
+        shell: bash
         env:
           DIR: ${{ matrix.dir }}
           MC: ${{ matrix.mc }}
@@ -87,7 +136,11 @@ jobs:
           if [ "$DIR" = "fabric-1.16-1.21" ]; then
             args+=("-Pminecraft_range=$MC" "-Pjava_release=$RELEASE")
           fi
-          gradle -p "$DIR" build "${args[@]}" --no-daemon --stacktrace
+          gradle -p "$DIR" build "${args[@]}" --no-daemon --stacktrace 2>&1 | tee build.log
+          # A green build can still carry a hook that will never apply
+          if grep -q 'Cannot remap' build.log; then
+            echo "::warning::$DIR $MC: a mixin target was not found, check this jar in game"
+          fi
 
       - name: Collect jar
         env:
