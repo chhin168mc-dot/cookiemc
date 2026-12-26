@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "khmerchat",
+  "version": "${version}",
+  "name": "Khmer Chat Font",
+  "description": "បង្ហាញអក្សរខ្មែរត្រឹមត្រូវ (ជើងអក្សរ ស្រៈ និមិត្តសញ្ញា) ក្នុង chat និង UI ដោយប្រើ Noto Sans Khmer និង shaping។",
+  "authors": ["You"],
+  "license": "MIT (Noto Sans Khmer: SIL OFL 1.1)",
+  "icon": "assets/khmerchat/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.khmerchat.KhmerChatClient"]
+  },
+  "mixins": ["khmerchat.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${minecraft_range}",
+    "java": ">=${java_release}"
+  }
+}

@@ -1,0 +1,23 @@
+plugins {
+    id 'fabric-loom' version '1.14-SNAPSHOT'
+    id 'legacy-looming' version '1.14-SNAPSHOT'
+}
+
+version = '1.0.0'
+base { archivesName = "khmer-chat-${project.minecraft_version}" }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings legacy.yarn(project.minecraft_version, project.yarn_build as Integer)
+    modImplementation "net.fabricmc:fabric-loader:0.16.14"
+}
+
+processResources {
+    inputs.property "minecraft_range", project.minecraft_version
+    filesMatching("fabric.mod.json") { expand "minecraft_range": project.minecraft_version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+    options.encoding = "UTF-8"
+}
