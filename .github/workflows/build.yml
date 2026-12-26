@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      max-parallel: 10   # fewer parallel downloads, fewer 429 errors
+      max-parallel: 6   # fewer parallel downloads, fewer 429 errors
       matrix:
         include:
           - { name: forge-1.12.2,  dir: forge-1.12.2,     mc: "1.12.2",  java: "8",  gradle: "4.10.3" }
@@ -108,6 +108,31 @@ jobs:
               ;;
           esac
 
+      # Maven Central answers 429 to busy runners: swap it for Google's mirror, keeping repo order.
+      # Forge is skipped because Gradle 4.10 has no beforeSettings.
+      - name: Use a Maven Central mirror
+        if: matrix.dir != 'forge-1.12.2'
+        run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/mirror.gradle" <<'GRADLE'
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          def swap = { repos ->
+              repos.all { repo ->
+                  if (repo instanceof MavenArtifactRepository && repo.url.toString().startsWith('https://repo.maven.apache.org/maven2')) {
+                      repo.url = mirror
+                  }
+              }
+          }
+          beforeSettings { settings ->
+              swap(settings.pluginManagement.repositories)
+              swap(settings.buildscript.repositories)
+          }
+          allprojects {
+              swap(buildscript.repositories)
+              swap(repositories)
+          }
+          GRADLE
+
       - name: Build
         shell: bash
         env:
@@ -139,11 +164,11 @@ jobs:
             args+=("-Pminecraft_range=$MC" "-Pjava_release=$RELEASE")
           fi
           # Retry only when a download server is rate limiting or unavailable
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
             if gradle -p "$DIR" build "${args[@]}" --no-daemon --stacktrace 2>&1 | tee build.log; then
               break
             fi
-            if [ "$attempt" = 3 ] || ! grep -qE 'status code (429|50[234])' build.log; then
+            if [ "$attempt" = 5 ] || ! grep -qE 'status code (429|50[234])' build.log; then
               exit 1
             fi
             sleep $((attempt * 60))
