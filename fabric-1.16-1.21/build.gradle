@@ -1,0 +1,115 @@
+import proguard.gradle.ProGuardTask
+
+// Pulls in ProGuard, used below to shrink and rename the compiled classes.
+// This is a separate classic buildscript{} block (not a Plugin Portal plugin),
+// Gradle requires it to come BEFORE the plugins{} block.
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.guardsquare:proguard-gradle:7.7.0'
+    }
+}
+
+plugins {
+    id 'fabric-loom' version '1.14-SNAPSHOT'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    // Fabric API មិនចាំបាច់សម្រាប់ mod នេះទេ (មានតែ resource)
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_range", project.minecraft_range
+    inputs.property "java_release", project.java_release
+    filesMatching(["fabric.mod.json", "khmerchat.mixins.json"]) {
+        expand inputs.properties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = project.java_release.toInteger()
+    it.options.encoding = "UTF-8"
+    // Strip local variable names, parameter names and line numbers from every
+    // class (including the ones ProGuard is told to keep below), so a
+    // decompiler shows "var2" with no source line mapping instead of the
+    // original names.
+    it.options.debugOptions.debugLevel = "none"
+}
+
+java {
+    // withSourcesJar() removed: that task bundled the literal .java source
+    // into khmer-chat-*-sources.jar. Publishing it would undo everything
+    // below, since anyone could just open that jar and read the real code.
+}
+
+// Shrinks and renames the remapped jar's classes. Fabric Loader and Mixin
+// find a handful of classes by their exact, literal name (the entrypoint in
+// fabric.mod.json, the mixin classes in khmerchat.mixins.json), so those are
+// told to "keep" their name and members; everything else - in this mod, that
+// is just KhmerShaper - is fair game to rename and strip of dead code.
+tasks.register('obfuscateJar', ProGuardTask) {
+    dependsOn tasks.named('remapJar')
+    injars(tasks.named('remapJar').flatMap { it.archiveFile })
+    outjars(layout.buildDirectory.file("libs/${project.archives_base_name}-${project.version}-protected.jar"))
+
+    // Resolve references against Minecraft, Fabric Loader and the JDK
+    // without repackaging or renaming any of their classes.
+    // compileClasspath and runtimeClasspath overlap, and ProGuard refuses the
+    // same jar twice ("The same input jar ... is specified twice"), so merge
+    // them into one de-duplicated set. Our own compiled output is excluded
+    // because it is already covered by injars.
+    def libs = new LinkedHashSet<File>()
+    libs.addAll(sourceSets.main.compileClasspath.files)
+    libs.addAll(sourceSets.main.runtimeClasspath.files)
+    libs.removeAll(sourceSets.main.output.files)
+    libs.each { f -> libraryjars f }
+    def javaBase = file("${System.getProperty('java.home')}/jmods/java.base.jmod")
+    // ProGuard 7.7 reads class files up to Java 24 (version 68). A newer JDK's
+    // jmod (e.g. JDK 25 = 69) aborts the build, so it is skipped there; with
+    // -dontwarn the missing JDK classes only produce notes.
+    if (javaBase.exists() && Runtime.version().feature() <= 24) {
+        libraryjars javaBase, jarfilter: '!**.jar', filter: '!module-info.class'
+    }
+
+    // fabric.mod.json -> "client": ["com.example.khmerchat.KhmerChatClient"]
+    keep 'class com.example.khmerchat.KhmerChatClient { *; }'
+    // khmerchat.mixins.json -> package + "TextVisitFactoryMixin"; Mixin also
+    // reads this class's annotations at class-load time.
+    keep 'class com.example.khmerchat.mixin.** { *; }'
+    // KhmerSizeScreen overrides Minecraft methods (init, render, close, ...).
+    // ProGuard only sees the Minecraft jars with their yarn names, while this
+    // jar is already remapped to intermediary names (method_25426 ...), so it
+    // cannot tell those methods are overrides and would rename them. The
+    // screen then overrode nothing and opened blank. Keep its names as-is.
+    keep 'class com.example.khmerchat.KhmerSizeScreen { *; }'
+    keep 'class com.example.khmerchat.KhmerSizeScreen$* { *; }'
+    // Mixin/Fabric inspect annotations (and their parameters) via reflection;
+    // stripping them would make every mixin silently stop applying.
+    keepattributes '*Annotation*,Signature,InnerClasses,EnclosingMethod,Exceptions'
+
+    // Mixin bytecode is sensitive to being restructured; rename and remove
+    // dead code, but don't inline/merge/re-order method bodies.
+    dontoptimize()
+    // Loom's own dependency jars trigger harmless "can't find referenced
+    // class" notes for classes this mod never touches; don't fail on them.
+    dontwarn()
+}
+
+tasks.named('build') {
+    dependsOn tasks.named('obfuscateJar')
+}

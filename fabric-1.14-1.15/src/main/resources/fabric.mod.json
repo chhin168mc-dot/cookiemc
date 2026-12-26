@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "khmerchat",
+  "version": "1.0.0",
+  "name": "Khmer Chat Font",
+  "environment": "client",
+  "icon": "assets/khmerchat/icon.png",
+  "mixins": ["khmerchat.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "${minecraft_range}", "java": ">=8" }
+}
