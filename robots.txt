@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://cookiemc.vercel.app/browserconfig.xml
